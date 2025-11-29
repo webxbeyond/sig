@@ -36,6 +36,19 @@ jobs:
       
       - name: Build
         run: npm run build
+
+      - name: Pack with provenance
+        run: |
+          npm pack --pack-provenance
+          echo "Created files:" && ls -la
+
+      - name: Upload npm provenance artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-provenance
+          path: |
+            *.tgz
+            *.prov.json
       
       - name: Publish to NPM
         run: npm publish --access public
